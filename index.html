@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Bézier Curve with Physics</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Interactive Bézier Curve with Physics</h1>
+            <p class="subtitle">Drag or move mouse to control the curve. The curve behaves like a springy rope.</p>
+        </header>
+
+        <main>
+            <div class="canvas-container">
+                <canvas id="bezierCanvas" width="800" height="500"></canvas>
+            </div>
+
+            <div class="controls">
+                <div class="control-group">
+                    <label for="springStrength">Spring Strength: <span id="springValue">0.2</span></label>
+                    <input type="range" id="springStrength" min="0.01" max="0.5" step="0.01" value="0.2">
+
+                    <label for="dampingFactor">Damping: <span id="dampingValue">0.9</span></label>
+                    <input type="range" id="dampingFactor" min="0.8" max="0.99" step="0.01" value="0.9">
+
+                    <label for="tangentLength">Tangent Length: <span id="tangentValue">30</span></label>
+                    <input type="range" id="tangentLength" min="10" max="100" step="5" value="30">
+                </div>
+
+                <div class="control-group">
+                    <button id="resetBtn">Reset Curve</button>
+                    <button id="togglePhysicsBtn">Toggle Physics</button>
+                    <button id="toggleTangentsBtn">Toggle Tangents</button>
+                </div>
+
+                <div class="control-group">
+                    <div class="instructions">
+                        <h3>Instructions:</h3>
+                        <ul>
+                            <li>Move mouse near P1 or P2 to attract control points</li>
+                            <li>Click and drag to directly control a point</li>
+                            <li>P0 and P3 are fixed endpoints</li>
+                            <li>Adjust sliders to change curve behavior</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <div class="info-item">
+                    <span class="info-label">FPS:</span>
+                    <span id="fpsCounter">60</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Active Point:</span>
+                    <span id="activePoint">None</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Physics:</span>
+                    <span id="physicsStatus">Enabled</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
